@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('settings')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Settings', 'Platform configuration', ${username}, ${role})}"></div>
+    <div class="content" style="max-width:640px;">
+      <div class="table-wrap" style="padding:20px;margin-bottom:16px;">
+        <h3 style="margin:0 0 16px;">Makerspace Info</h3>
+        <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" style="width:100%;" value="DIYForge Community Makerspace" readonly/></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label class="form-label">Phone</label><input type="text" class="form-input" style="width:100%;" value="+91 98765 43210" readonly/></div>
+          <div class="form-group"><label class="form-label">Email</label><input type="text" class="form-input" style="width:100%;" value="hello@diyforge.local" readonly/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Address</label><input type="text" class="form-input" style="width:100%;" value="Workshop Block, Maker Hub, Pune" readonly/></div>
+      </div>
+      <div class="table-wrap" style="padding:20px;margin-bottom:16px;">
+        <h3 style="margin:0 0 12px;">Profile</h3>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar" style="width:48px;height:48px;font-size:1.1rem;" th:text="${#strings.substring(username,0,1).toUpperCase()}">A</div>
+          <div>
+            <div style="font-weight:600;" th:text="${username}"></div>
+            <div style="font-size:0.85rem;color:#64748b;" th:text="${role}"></div>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:#64748b;margin-top:12px;">Demo account — session-based auth (admin/admin123 or maker/maker123).</p>
+      </div>
+      <div class="table-wrap" style="padding:20px;">
+        <h3 style="margin:0 0 8px;">About</h3>
+        <p style="font-size:0.9rem;color:#475569;margin:0;">DIYForge v1.0 — Java Spring Boot + Thymeleaf full-stack demo.</p>
+        <p style="font-size:0.8rem;color:#94a3b8;margin:6px 0 0;">In-memory data · Session authentication · Server-side rendering</p>
+      </div>
+    </div>
+  </div>
+  <script>if(window.innerWidth<=900)document.getElementById('menu-btn').style.display='block';</script>
+</body>
+</html>

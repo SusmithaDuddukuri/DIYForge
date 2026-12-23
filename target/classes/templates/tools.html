@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tools – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('tools')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Tools Library', 'Tool inventory & checkout', ${username}, ${role})}"></div>
+    <div class="content">
+      <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+      <div class="stat-grid">
+        <div class="stat-card"><p class="label">Total Tools</p><p class="value" th:text="${#lists.size(tools)}">0</p></div>
+        <div class="stat-card"><p class="label">Available</p><p class="value" style="color:#16a34a;" th:text="${availableCount}">0</p></div>
+        <div class="stat-card"><p class="label">In Use / Maint.</p><p class="value" style="color:#d97706;" th:text="${inUseCount}">0</p></div>
+      </div>
+      <div class="form-row">
+        <form method="get" th:action="@{/tools}" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" name="q" class="form-input" placeholder="Search tools..." th:value="${q}" style="min-width:200px;"/>
+          <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            <option value="Available" th:selected="${status=='Available'}">Available</option>
+            <option value="In Use" th:selected="${status=='In Use'}">In Use</option>
+            <option value="Maintenance" th:selected="${status=='Maintenance'}">Maintenance</option>
+          </select>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>ID</th><th>Tool</th><th>Category</th><th>Qty</th><th>Location</th><th>Condition</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr th:each="t : ${tools}">
+              <td style="font-family:monospace;font-size:0.75rem;" th:text="${t.id}"></td>
+              <td style="font-weight:500;" th:text="${t.name}"></td>
+              <td th:text="${t.category}"></td>
+              <td th:text="${t.quantity}"></td>
+              <td th:text="${t.location}"></td>
+              <td th:text="${t.condition}"></td>
+              <td>
+                <span class="badge"
+                  th:classappend="${t.status=='Available'}?'badge-green':(${t.status=='In Use'}?'badge-yellow':'badge-red')"
+                  th:text="${t.status}"></span>
+              </td>
+              <td style="white-space:nowrap;">
+                <form th:if="${t.status == 'Available'}" th:action="@{/tools/status}" method="post" style="display:inline;">
+                  <input type="hidden" name="id" th:value="${t.id}"/><input type="hidden" name="status" value="In Use"/>
+                  <button type="submit" class="btn btn-secondary btn-sm">Checkout</button>
+                </form>
+                <form th:if="${t.status == 'In Use'}" th:action="@{/tools/status}" method="post" style="display:inline;">
+                  <input type="hidden" name="id" th:value="${t.id}"/><input type="hidden" name="status" value="Available"/>
+                  <button type="submit" class="btn btn-secondary btn-sm">Return</button>
+                </form>
+                <form th:if="${t.status != 'Maintenance'}" th:action="@{/tools/status}" method="post" style="display:inline;">
+                  <input type="hidden" name="id" th:value="${t.id}"/><input type="hidden" name="status" value="Maintenance"/>
+                  <button type="submit" class="btn btn-secondary btn-sm">Maint.</button>
+                </form>
+                <form th:if="${t.status == 'Maintenance'}" th:action="@{/tools/status}" method="post" style="display:inline;">
+                  <input type="hidden" name="id" th:value="${t.id}"/><input type="hidden" name="status" value="Available"/>
+                  <button type="submit" class="btn btn-secondary btn-sm">Ready</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tools)}"><td colspan="8" class="empty">No tools found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>if(window.innerWidth<=900)document.getElementById('menu-btn').style.display='block';</script>
+</body>
+</html>

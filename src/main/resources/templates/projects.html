@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('projects')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Projects', 'DIY project tracker', ${username}, ${role})}"></div>
+    <div class="content">
+      <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+      <div class="form-row">
+        <form method="get" th:action="@{/projects}" style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
+          <input type="text" name="q" class="form-input" placeholder="Search projects..." th:value="${q}" style="min-width:200px;"/>
+          <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            <option value="Planning" th:selected="${status=='Planning'}">Planning</option>
+            <option value="In Progress" th:selected="${status=='In Progress'}">In Progress</option>
+            <option value="Completed" th:selected="${status=='Completed'}">Completed</option>
+            <option value="On Hold" th:selected="${status=='On Hold'}">On Hold</option>
+          </select>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i></button>
+        </form>
+        <button type="button" class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> New Project</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>ID</th><th>Project</th><th>Category</th><th>Owner</th><th>Progress</th><th>Status</th><th>Due</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr th:each="p : ${projects}">
+              <td style="font-family:monospace;font-size:0.75rem;" th:text="${p.id}"></td>
+              <td style="font-weight:500;" th:text="${p.name}"></td>
+              <td th:text="${p.category}"></td>
+              <td th:text="${p.owner}"></td>
+              <td>
+                <span class="progress-bar"><span th:style="'width:'+${p.progress}+'%'"></span></span>
+                <span style="font-size:0.75rem;margin-left:4px;" th:text="${p.progress}+'%'"></span>
+              </td>
+              <td>
+                <span class="badge"
+                  th:classappend="${p.status=='Completed'}?'badge-green':(${p.status=='In Progress'}?'badge-blue':(${p.status=='Planning'}?'badge-yellow':'badge-gray'))"
+                  th:text="${p.status}"></span>
+              </td>
+              <td th:text="${p.dueDate}"></td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-secondary btn-sm"
+                  th:attr="data-id=${p.id},data-name=${p.name},data-category=${p.category},data-difficulty=${p.difficulty},data-owner=${p.owner},data-status=${p.status},data-progress=${p.progress},data-budget=${p.budget}"
+                  onclick="openEditModal(this)"><i class="fas fa-edit"></i></button>
+                <form th:action="@{/projects/delete/{id}(id=${p.id})}" method="post" style="display:inline;" onsubmit="return confirm('Delete this project?');">
+                  <button type="submit" class="btn btn-secondary btn-sm" style="color:#dc2626;"><i class="fas fa-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(projects)}"><td colspan="8" class="empty"><i class="fas fa-project-diagram"></i> No projects found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="projectModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Project</h3>
+        <button type="button" class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form method="post" th:action="@{/projects/save}">
+          <input type="hidden" name="id" id="f-id"/>
+          <div class="form-group">
+            <label class="form-label">Project Name *</label>
+            <input type="text" name="name" id="f-name" class="form-input" style="width:100%;" required/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select name="category" id="f-category" class="form-select" style="width:100%;">
+                <option>Woodworking</option><option>Electronics</option><option>3D Printing</option>
+                <option>Metalwork</option><option>Crafts</option><option>Home Improvement</option><option>Gardening</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <select name="difficulty" id="f-difficulty" class="form-select" style="width:100%;">
+                <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label">Owner</label>
+              <input type="text" name="owner" id="f-owner" class="form-input" style="width:100%;"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select name="status" id="f-status" class="form-select" style="width:100%;">
+                <option>Planning</option><option>In Progress</option><option>Completed</option><option>On Hold</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label class="form-label">Progress %</label>
+              <input type="number" name="progress" id="f-progress" class="form-input" style="width:100%;" min="0" max="100" value="0"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Budget (₹)</label>
+              <input type="number" name="budget" id="f-budget" class="form-input" style="width:100%;" min="0" value="0"/>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openAddModal() {
+      document.getElementById('modalTitle').textContent = 'New Project';
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-owner').value = '';
+      document.getElementById('f-progress').value = '0';
+      document.getElementById('f-budget').value = '0';
+      document.getElementById('projectModal').classList.add('open');
+    }
+    function openEditModal(btn) {
+      document.getElementById('modalTitle').textContent = 'Edit Project';
+      document.getElementById('f-id').value = btn.dataset.id;
+      document.getElementById('f-name').value = btn.dataset.name;
+      document.getElementById('f-category').value = btn.dataset.category;
+      document.getElementById('f-difficulty').value = btn.dataset.difficulty;
+      document.getElementById('f-owner').value = btn.dataset.owner;
+      document.getElementById('f-status').value = btn.dataset.status;
+      document.getElementById('f-progress').value = btn.dataset.progress;
+      document.getElementById('f-budget').value = btn.dataset.budget;
+      document.getElementById('projectModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+    if (window.innerWidth <= 900) document.getElementById('menu-btn').style.display = 'block';
+  </script>
+</body>
+</html>

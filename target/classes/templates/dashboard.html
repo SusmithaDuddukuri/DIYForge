@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('dashboard')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Dashboard', 'Makerspace overview', ${username}, ${role})}"></div>
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat-card"><p class="label">Active Projects</p><p class="value" th:text="${stats.activeProjects}">0</p></div>
+        <div class="stat-card"><p class="label">Tools Available</p><p class="value" th:text="${stats.availableTools}">0</p></div>
+        <div class="stat-card"><p class="label">Upcoming Workshops</p><p class="value" th:text="${stats.upcomingWorkshops}">0</p></div>
+        <div class="stat-card"><p class="label">Active Members</p><p class="value" th:text="${stats.activeMembers}">0</p></div>
+      </div>
+      <div class="table-wrap">
+        <div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+          <strong>Recent Projects</strong>
+          <a th:href="@{/projects}" class="btn btn-secondary btn-sm">View all</a>
+        </div>
+        <table class="data">
+          <thead><tr><th>Project</th><th>Category</th><th>Owner</th><th>Progress</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr th:each="p : ${recentProjects}">
+              <td th:text="${p.name}"></td>
+              <td th:text="${p.category}"></td>
+              <td th:text="${p.owner}"></td>
+              <td>
+                <span class="progress-bar"><span th:style="'width:'+${p.progress}+'%'"></span></span>
+                <span style="font-size:0.75rem;margin-left:4px;" th:text="${p.progress}+'%'"></span>
+              </td>
+              <td>
+                <span class="badge"
+                  th:classappend="${p.status=='Completed'}?'badge-green':(${p.status=='In Progress'}?'badge-blue':(${p.status=='Planning'}?'badge-yellow':'badge-gray'))"
+                  th:text="${p.status}"></span>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(recentProjects)}"><td colspan="5" class="empty">No projects</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.innerWidth <= 900) document.getElementById('menu-btn').style.display = 'block';
+    window.addEventListener('resize', function() {
+      var btn = document.getElementById('menu-btn');
+      if (btn) btn.style.display = window.innerWidth <= 900 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

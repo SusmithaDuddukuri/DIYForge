@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Members – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('members')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Members', 'Makerspace community', ${username}, ${role})}"></div>
+    <div class="content">
+      <div class="form-row">
+        <form method="get" th:action="@{/members}" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" name="q" class="form-input" placeholder="Search members..." th:value="${q}" style="min-width:200px;"/>
+          <select name="role" class="form-select" onchange="this.form.submit()">
+            <option value="">All Roles</option>
+            <option value="Maker" th:selected="${roleFilter=='Maker'}">Maker</option>
+            <option value="Instructor" th:selected="${roleFilter=='Instructor'}">Instructor</option>
+            <option value="Volunteer" th:selected="${roleFilter=='Volunteer'}">Volunteer</option>
+            <option value="Admin" th:selected="${roleFilter=='Admin'}">Admin</option>
+          </select>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Skills</th><th>Projects</th><th>Joined</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr th:each="m : ${members}">
+              <td style="font-family:monospace;font-size:0.75rem;" th:text="${m.id}"></td>
+              <td style="font-weight:500;" th:text="${m.name}"></td>
+              <td th:text="${m.role}"></td>
+              <td style="font-size:0.8rem;" th:text="${#strings.listJoin(m.skills, ', ')}"></td>
+              <td th:text="${m.projects}"></td>
+              <td th:text="${m.joinDate}"></td>
+              <td>
+                <span class="badge" th:classappend="${m.status=='Active'}?'badge-green':'badge-gray'" th:text="${m.status}"></span>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(members)}"><td colspan="7" class="empty">No members found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>if(window.innerWidth<=900)document.getElementById('menu-btn').style.display='block';</script>
+</body>
+</html>

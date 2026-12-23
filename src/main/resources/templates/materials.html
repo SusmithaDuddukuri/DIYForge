@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Materials – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('materials')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Materials Inventory', 'Stock & supplies', ${username}, ${role})}"></div>
+    <div class="content">
+      <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+      <div class="stat-grid">
+        <div class="stat-card"><p class="label">Items</p><p class="value" th:text="${#lists.size(materials)}">0</p></div>
+        <div class="stat-card"><p class="label">Low Stock</p><p class="value" style="color:#d97706;" th:text="${lowStock}">0</p></div>
+        <div class="stat-card"><p class="label">Out of Stock</p><p class="value" style="color:#dc2626;" th:text="${outOfStock}">0</p></div>
+        <div class="stat-card"><p class="label">Inventory Value</p><p class="value" th:text="'₹' + ${#numbers.formatDecimal(totalValue, 1, 'COMMA', 0, 'POINT')}">0</p></div>
+      </div>
+      <div class="form-row">
+        <form method="get" th:action="@{/materials}" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" name="q" class="form-input" placeholder="Search materials..." th:value="${q}" style="min-width:200px;"/>
+          <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            <option value="In Stock" th:selected="${status=='In Stock'}">In Stock</option>
+            <option value="Low Stock" th:selected="${status=='Low Stock'}">Low Stock</option>
+            <option value="Out of Stock" th:selected="${status=='Out of Stock'}">Out of Stock</option>
+          </select>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>ID</th><th>Material</th><th>Category</th><th>Stock</th><th>Unit</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr th:each="m : ${materials}">
+              <td style="font-family:monospace;font-size:0.75rem;" th:text="${m.id}"></td>
+              <td style="font-weight:500;" th:text="${m.name}"></td>
+              <td th:text="${m.category}"></td>
+              <td th:text="${m.stock}"></td>
+              <td th:text="${m.unit}"></td>
+              <td th:text="'₹' + ${#numbers.formatDecimal(m.price, 1, 'COMMA', 0, 'POINT')}"></td>
+              <td>
+                <span class="badge"
+                  th:classappend="${m.status=='In Stock'}?'badge-green':(${m.status=='Low Stock'}?'badge-yellow':'badge-red')"
+                  th:text="${m.status}"></span>
+              </td>
+              <td>
+                <form th:action="@{/materials/restock}" method="post" style="display:inline;">
+                  <input type="hidden" name="id" th:value="${m.id}"/>
+                  <button type="submit" class="btn btn-secondary btn-sm">Restock</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(materials)}"><td colspan="8" class="empty">No materials found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>if(window.innerWidth<=900)document.getElementById('menu-btn').style.display='block';</script>
+</body>
+</html>

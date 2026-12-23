@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reports – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('open');"></div>
+  <div th:replace="~{fragments :: sidebar('reports')}"></div>
+  <div class="main">
+    <div th:replace="~{fragments :: topbar('Reports', 'Analytics overview', ${username}, ${role})}"></div>
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat-card"><p class="label">Total Projects</p><p class="value" th:text="${stats.totalProjects}">0</p></div>
+        <div class="stat-card"><p class="label">Total Tools</p><p class="value" th:text="${stats.totalTools}">0</p></div>
+        <div class="stat-card"><p class="label">Total Materials</p><p class="value" th:text="${stats.totalMaterials}">0</p></div>
+        <div class="stat-card"><p class="label">Total Members</p><p class="value" th:text="${stats.totalMembers}">0</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="table-wrap" style="padding:16px;">
+          <strong style="display:block;margin-bottom:12px;">Projects by Category</strong>
+          <table class="data">
+            <thead><tr><th>Category</th><th>Count</th></tr></thead>
+            <tbody>
+              <tr th:each="entry : ${stats.projectsByCategory}">
+                <td th:text="${entry.key}"></td>
+                <td th:text="${entry.value}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" style="padding:16px;">
+          <strong style="display:block;margin-bottom:12px;">Projects by Status</strong>
+          <table class="data">
+            <thead><tr><th>Status</th><th>Count</th></tr></thead>
+            <tbody>
+              <tr th:each="entry : ${stats.projectsByStatus}">
+                <td th:text="${entry.key}"></td>
+                <td th:text="${entry.value}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>if(window.innerWidth<=900)document.getElementById('menu-btn').style.display='block';</script>
+</body>
+</html>

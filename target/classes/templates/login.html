@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – DIYForge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/main.css}"/>
+</head>
+<body>
+  <div class="login-page">
+    <div style="width:100%;max-width:400px;">
+      <div class="login-brand">
+        <div class="logo-big"><i class="fas fa-hammer"></i></div>
+        <h1 style="margin:0;font-size:1.75rem;">DIYForge</h1>
+        <p style="margin:4px 0 0;opacity:0.85;font-size:0.9rem;">DIY Projects & Makerspace</p>
+      </div>
+      <div class="login-card">
+        <h2 style="margin:0 0 4px;font-size:1.15rem;">Welcome back</h2>
+        <p style="margin:0 0 20px;color:#64748b;font-size:0.85rem;">Sign in to your makerspace</p>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <form method="post" th:action="@{/login}">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-input" style="width:100%;" required autofocus placeholder="admin or maker"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-input" style="width:100%;" required placeholder="••••••••"/>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;margin-top:8px;">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;">
+          <p style="font-size:0.75rem;color:#64748b;text-align:center;margin:0 0 8px;">Demo Credentials</p>
+          <div style="font-size:0.8rem;background:#f8fafc;border-radius:8px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>Admin</span><code style="color:#c2410c;">admin / admin123</code>
+          </div>
+          <div style="font-size:0.8rem;background:#f8fafc;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;">
+            <span>Maker</span><code style="color:#c2410c;">maker / maker123</code>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.6);font-size:0.75rem;margin-top:20px;">&copy; 2026 DIYForge · Java Spring Boot Demo</p>
+    </div>
+  </div>
+</body>
+</html>
