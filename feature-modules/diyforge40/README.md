@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 8. Add project preparation checklists
+
+- **Java class:** `ProjectChecklists.java`
+- **Feature key:** `project-checklists`
+- **Purpose:** Manage preparation checklist items and completion status.
 ## 9. Add DIY material inventory
 
 - **Java class:** `MaterialInventory.java`
