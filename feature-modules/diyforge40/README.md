@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 14. Add supplier price comparison
+
+- **Java class:** `SupplierPriceComparison.java`
+- **Feature key:** `supplier-price-comparison`
+- **Purpose:** Compare material prices across suppliers using consistent units.
 ## 15. Add DIY shopping list builder
 
 - **Java class:** `ShoppingListBuilder.java`
