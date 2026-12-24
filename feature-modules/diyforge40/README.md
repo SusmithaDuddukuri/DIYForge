@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 6. Add project notes management
+
+- **Java class:** `ProjectNotesManager.java`
+- **Feature key:** `project-notes-manager`
+- **Purpose:** Organize project notes with titles, content, and project references.
 ## 7. Add project version history
 
 - **Java class:** `ProjectVersionHistory.java`
