@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 7. Add project version history
+
+- **Java class:** `ProjectVersionHistory.java`
+- **Feature key:** `project-version-history`
+- **Purpose:** Record project revisions, change summaries, and revision dates.
 ## 8. Add project preparation checklists
 
 - **Java class:** `ProjectChecklists.java`
