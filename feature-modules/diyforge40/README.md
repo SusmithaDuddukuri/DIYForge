@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 15. Add DIY shopping list builder
+
+- **Java class:** `ShoppingListBuilder.java`
+- **Feature key:** `shopping-list-builder`
+- **Purpose:** Build project shopping lists with quantities and purchase status.
 ## 4. Add project progress tracking
 
 - **Java class:** `ProjectProgressTracker.java`
