@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 9. Add DIY material inventory
+
+- **Java class:** `MaterialInventory.java`
+- **Feature key:** `material-inventory`
+- **Purpose:** Track available materials, quantities, units, and storage locations.
 ## 10. Add material usage tracking
 
 - **Java class:** `MaterialUsageTracker.java`
