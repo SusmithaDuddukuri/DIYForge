@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 13. Add supplier directory
+
+- **Java class:** `SupplierDirectory.java`
+- **Feature key:** `supplier-directory`
+- **Purpose:** Maintain supplier names, contact details, and supplied material categories.
 ## 14. Add supplier price comparison
 
 - **Java class:** `SupplierPriceComparison.java`
