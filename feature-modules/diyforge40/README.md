@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 4. Add project progress tracking
+
+- **Java class:** `ProjectProgressTracker.java`
+- **Feature key:** `project-progress-tracker`
+- **Purpose:** Calculate project completion from completed and total task counts.
 ## 2. Add project milestone tracking
 
 - **Java class:** `ProjectMilestones.java`
