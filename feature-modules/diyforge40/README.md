@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 12. Add material shortage alerts
+
+- **Java class:** `MaterialShortageAlerts.java`
+- **Feature key:** `material-shortage-alerts`
+- **Purpose:** Identify inventory items below their configured minimum quantities.
 ## 13. Add supplier directory
 
 - **Java class:** `SupplierDirectory.java`
