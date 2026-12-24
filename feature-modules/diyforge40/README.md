@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 11. Add material cost estimation
+
+- **Java class:** `MaterialCostEstimator.java`
+- **Feature key:** `material-cost-estimator`
+- **Purpose:** Calculate material costs from quantities and unit prices.
 ## 12. Add material shortage alerts
 
 - **Java class:** `MaterialShortageAlerts.java`
