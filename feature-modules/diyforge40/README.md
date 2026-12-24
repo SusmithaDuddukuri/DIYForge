@@ -8,6 +8,11 @@ They do not automatically integrate with the main application.
 All classes are written without external framework dependencies.
 
 
+## 10. Add material usage tracking
+
+- **Java class:** `MaterialUsageTracker.java`
+- **Feature key:** `material-usage-tracker`
+- **Purpose:** Record material consumption against planned project requirements.
 ## 11. Add material cost estimation
 
 - **Java class:** `MaterialCostEstimator.java`
