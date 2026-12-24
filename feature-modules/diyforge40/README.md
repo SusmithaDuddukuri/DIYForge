@@ -13,6 +13,31 @@ All classes are written without external framework dependencies.
 - **Java class:** `SupplierDirectory.java`
 - **Feature key:** `supplier-directory`
 - **Purpose:** Maintain supplier names, contact details, and supplied material categories.
+## 14. Add supplier price comparison
+
+- **Java class:** `SupplierPriceComparison.java`
+- **Feature key:** `supplier-price-comparison`
+- **Purpose:** Compare material prices across suppliers using consistent units.
+## 15. Add DIY shopping list builder
+
+- **Java class:** `ShoppingListBuilder.java`
+- **Feature key:** `shopping-list-builder`
+- **Purpose:** Build project shopping lists with quantities and purchase status.
+## 4. Add project progress tracking
+
+- **Java class:** `ProjectProgressTracker.java`
+- **Feature key:** `project-progress-tracker`
+- **Purpose:** Calculate project completion from completed and total task counts.
+## 2. Add project milestone tracking
+
+- **Java class:** `ProjectMilestones.java`
+- **Feature key:** `project-milestones`
+- **Purpose:** Track project milestones, planned dates, and completion status.
+## 1. Add DIY project planning
+
+- **Java class:** `ProjectPlanner.java`
+- **Feature key:** `project-planner`
+- **Purpose:** Organize DIY projects with goals, descriptions, priorities, and target dates.
 - **Validation:** Checks required feature fields.
 - **Helpers:** Readiness validation, text normalization, and completion calculation.
 
