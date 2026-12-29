@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 18 - Add purchase budget monitoring
+
+- **Module:** `feature-modules/diyforge30b/PurchaseBudgetMonitor.java`
+- **Purpose:** Compare planned purchasing budgets with actual material expenditure.
+- **Required fields:** projectId, budgetAmount, spentAmount, currency, period
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
