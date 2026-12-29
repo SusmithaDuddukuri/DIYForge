@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 25 - Add project risk register
+
+- **Module:** `feature-modules/diyforge30b/ProjectRiskRegister.java`
+- **Purpose:** Record project risks, likelihood, impact, and mitigation actions.
+- **Required fields:** projectId, riskTitle, likelihood, impact, mitigationPlan
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
