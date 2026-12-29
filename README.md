@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 11 - Add tool checkout register
+
+- **Module:** `feature-modules/diyforge30b/ToolCheckoutRegister.java`
+- **Purpose:** Track tools borrowed and returned by workshop members.
+- **Required fields:** toolId, borrowerId, checkoutDate, expectedReturnDate, checkoutStatus
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
