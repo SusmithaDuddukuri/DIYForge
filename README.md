@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 29 - Add workshop training register
+
+- **Module:** `feature-modules/diyforge30b/WorkshopTrainingRegister.java`
+- **Purpose:** Track workshop training sessions and participant completion.
+- **Required fields:** trainingTitle, participantId, trainerId, trainingDate, completionStatus
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
