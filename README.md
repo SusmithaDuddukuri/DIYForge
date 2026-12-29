@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 24 - Add workshop maintenance planning
+
+- **Module:** `feature-modules/diyforge30b/WorkshopMaintenancePlanner.java`
+- **Purpose:** Schedule routine maintenance for workshop areas and equipment.
+- **Required fields:** assetId, maintenanceType, scheduledDate, assignedTo, maintenanceStatus
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
