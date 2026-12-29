@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 6 - Add project resource planning
+
+- **Module:** `feature-modules/diyforge30b/project-resource-planner.java`
+- **Purpose:** Assign people, tools, and materials to project activities.
+- **Required fields:** projectId, resourceType, resourceId, quantity, assignedPeriod
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
