@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 2 - Add work area safety inspection
+
+- **Module:** `feature-modules/diyforge30b/work-area-safety-inspector.java`
+- **Purpose:** Record workshop safety inspections, findings, and corrective actions.
+- **Required fields:** inspectionDate, workArea, inspector, findings, inspectionStatus
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
