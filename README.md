@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 20 - Add material return register
+
+- **Module:** `feature-modules/diyforge30b/MaterialReturnRegister.java`
+- **Purpose:** Record unused materials returned after project completion.
+- **Required fields:** projectId, materialId, returnedQuantity, returnDate, returnCondition
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
