@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 28 - Add project completion certificates
+
+- **Module:** `feature-modules/diyforge30b/ProjectCompletionCertificate.java`
+- **Purpose:** Record project completion reviews and certificate references.
+- **Required fields:** projectId, completedBy, completionDate, reviewStatus, certificateReference
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
