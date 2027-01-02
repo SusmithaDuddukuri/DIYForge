@@ -64,3 +64,13 @@ src/main/resources/
 - Data is in-memory and resets on restart.
 - All buttons and navigation are form posts / GET links — no broken JS routing.
 - CSS avoids continuous transitions on layout elements to prevent blinking.
+
+## DIYForge Feature Module 23 - Add project carbon estimation
+
+- **Module:** `feature-modules/diyforge30b/ProjectCarbonEstimator.java`
+- **Purpose:** Store estimated carbon impact associated with project materials and activities.
+- **Required fields:** projectId, materialCategory, estimatedEmission, unit, calculationDate
+- **Language:** Java
+- **Exports:** `createRecord`, `validateRecord`, `calculatePercentage`, and feature metadata accessors.
+
+This standalone module is prepared for integration with the relevant DIYForge workflow.
